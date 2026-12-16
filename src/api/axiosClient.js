@@ -1,7 +1,8 @@
 import axios from 'axios';
 
-// export const API_BASE_URL = 'http://localhost:8080';
-export const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:8080';
+export const API_BASE_URL = (
+  import.meta.env.VITE_API_BASE_URL || 'https://student-management-api-4egq.onrender.com'
+).replace(/\/+$/, '');
 export const TOKEN_STORAGE_KEY = 'accessToken';
 
 const axiosClient = axios.create({
@@ -41,7 +42,7 @@ axiosClient.interceptors.response.use(
  */
 export function extractApiError(error, fallbackMessage = 'An unexpected error occurred.') {
   if (!error.response) {
-    return 'Unable to reach the server at ${API_BASE_URL}. Ensure the backend is running.';
+    return `Unable to reach the server at ${API_BASE_URL}. Ensure the backend is running.`;
   }
 
   const { status, data } = error.response;
